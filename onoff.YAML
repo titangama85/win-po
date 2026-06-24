@@ -1,0 +1,25 @@
+name: Run Automatic Commits
+
+on:
+  workflow_dispatch:
+
+jobs:
+  make-commits:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout Repository
+      uses: actions/checkout@v4
+
+    - name: Run 100 Commits Script
+      run: |
+        git config --local user.name "titangama85"
+        git config --local user.email "davidlanda8080@gmail.com"
+        for i in {1..100}; do
+          echo "Data log entry: $i" >> log.txt
+          git add log.txt
+          git commit -m "chore: updates log entry #$i"
+        done
+
+    - name: Push Changes
+      run: |
+        git push origin main
